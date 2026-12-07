@@ -1,0 +1,10 @@
+condor_submit submit_CE40hA+_ETD_LIA+_180s.sub
+condor_submit submit_CE40hAl_ETD_LIA+_180s.sub
+condor_submit submit_CE40lA+_ETD_LIA+_180s.sub
+condor_submit submit_CE40lAl_ETD_LIA+_180s.sub
+condor_submit submit_CE40hA+_CE20hA+_LIA+_180s.sub
+condor_submit submit_CE40hAl_CE20hAl_LIA+_180s.sub
+condor_submit submit_CE40lA+_CE20lA+_LIA+_180s.sub
+condor_submit submit_CE40lAl_CE20lAl_LIA+_180s.sub
+condor_submit submit_CE40hA+_CE20hA+_ETD_180s.sub
+condor_submit submit_CE40hA+_ET2L_180s.sub

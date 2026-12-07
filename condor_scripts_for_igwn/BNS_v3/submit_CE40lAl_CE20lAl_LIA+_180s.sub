@@ -1,0 +1,53 @@
+# ======================
+# HTCondor Submit File
+# ======================
+
+universe   = vanilla
+executable = run_loc_CE40lAl_CE20lAl_LIA+_180s.sh
+arguments  = $(flow)
+
+# --- Define variables/macros ---
+POP_NAME = pop_m_FP4_spin_NS_fref_5.0_z_MD_lmr_130_BNS_29K_samples_v3_z_0.5_10_years
+
+# --- Logging and output ---
+log    = logs_CE40lAl_CE20lAl_LIA+/job_$(flow)Hz_180s.log
+output = logs_CE40lAl_CE20lAl_LIA+/job_$(flow)Hz_180s.out
+error  = logs_CE40lAl_CE20lAl_LIA+/job_$(flow)Hz_180s.err
+
+# --- File transfers ---
+transfer_input_files = \
+    /home/divyajyoti.nln/CE_STM/MMA/scripts/early-warning/ew_utils.py, \
+    /home/divyajyoti.nln/CE_STM/MMA/scripts/early-warning/localisation_new.py, \
+    /home/divyajyoti.nln/CE_STM/MMA/scripts/early-warning/localize_pop_netws.py, \
+    /home/divyajyoti.nln/CE_STM/MMA/scripts/utils.py, \
+    /home/divyajyoti.nln/CE_STM/MMA/scripts/ce_stm_funcs.py, \
+    /home/divyajyoti.nln/CE_STM/MMA/scripts/conversions.py, \
+    /home/divyajyoti.nln/CE_STM/CBC/CE_STM_CBC/detectors.tar.gz, \
+    /home/divyajyoti.nln/CE_STM/CBC/CE_STM_CBC/pop_models/stellar_mass/injection_sampler_v3_z_0.5_10_years/$(POP_NAME).h5, \
+    /home/divyajyoti.nln/CE_STM/MMA/data/early_warning/ew_time_freq_lookup, \
+    run_loc_CE40lAl_CE20lAl_LIA+_180s.sh
+
+
+transfer_output_files = BNS
+should_transfer_files = YES
+
+# --- Resource requests ---
+request_cpus   = 4
+request_memory = 8GB
+request_disk   = 4GB
+
+# --- Stream I/O to live logs ---
+stream_output = True
+stream_error  = True
+
+# --- Notifications & accounting ---
+notify_user           = divyajyoti.nln@ligo.org
+accounting_group      = ligo.dev.o5.cbc.em.gstlal_spiir
+accounting_group_user = divyajyoti.nln
++ProjectName          = "EM-precursors"
+
+# --- Environment requirements ---
+requirements = HAS_CVMFS_software_igwn_org == True
+
+# --- Queue jobs ---
+queue flow in 5, 7, 10

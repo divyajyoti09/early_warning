@@ -1,0 +1,12 @@
+name = 'VI'
+minimum_frequency = 5.0
+maximum_frequency = 4096.0
+length = 4.0
+latitude = 43.63138888888889
+longitude = 10.504444444444445
+elevation = 0.0
+xarm_azimuth = 71.
+yarm_azimuth = 161.
+xarm_tilt = 0.00000000
+yarm_tilt = 0.00000000
+power_spectral_density_file = '../noise_curves/VI_ASD_GW170817.txt'

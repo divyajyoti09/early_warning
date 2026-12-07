@@ -1,0 +1,22 @@
+#!/bin/bash
+echo "====== Contents of working dir ======"
+ls -lh
+echo "====== Trying to extract detectors.tar.gz ======"
+mkdir detectors
+tar -xvzf detectors.tar.gz -C detectors
+echo "====== Updated contents of working dir ======"
+ls -lh
+
+EW_TIME=180
+
+/cvmfs/software.igwn.org/conda/envs/igwn-py311/bin/python3 localize_pop_netws.py \
+	--network-name CE40hA+_ET2L \
+	--ifo-files CE40:detectors/ifos/CE40km_1p5MW_Aplus_coat.ifo \
+		 ET1:detectors/ifos/ETSL.ifo \
+		 ET2:detectors/ifos/ETMRL45d.ifo \
+	--input-params-file pop_m_FP4_spin_NS_fref_5.0_z_MD_lmr_130_BNS_109K_samples_v2.h5 \
+	--f-low $1 \
+	--waveform-approximant IMRPhenomXAS_NRTidalv3 \
+	--early-warning-time ${EW_TIME} \
+	--ew-lookup-dir ew_time_freq_lookup/ \
+	--out-dir ./BNS_v2/${EW_TIME}s
